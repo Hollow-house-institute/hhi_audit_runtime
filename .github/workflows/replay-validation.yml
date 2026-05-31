@@ -1,0 +1,35 @@
+name: Replay Validation
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Validate JSON
+        run: |
+          python -m json.tool data/events.json > /dev/null
+
+      - name: Replay Runtime
+        run: |
+          python core/replay.py
+
+      - name: Verify Event File Exists
+        run: |
+          test -f data/events.json
