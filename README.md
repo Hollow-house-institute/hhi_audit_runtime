@@ -1,4 +1,3 @@
-cat > README.md << 'EOF'
 # HHI Audit Runtime
 
 ![CI](https://github.com/Hollow-house-institute/hhi_audit_runtime/actions/workflows/replay-validation.yml/badge.svg)
@@ -118,4 +117,3 @@ Long term:
 ## License
 
 Research / institutional use under Hollow House Institute governance framework.
-EOF
